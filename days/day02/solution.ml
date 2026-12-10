@@ -52,7 +52,7 @@ let part1 (input : t) : string =
 module StateMap = Map.Make (struct
   type t = state
 
-  let compare = Stdlib.compare
+  let compare a b = Int.compare (step Red b) (step Red a)
 end)
 
 let update_freq map key =
@@ -62,8 +62,6 @@ let part2 (input : t) : string =
   input
   |> List.fold_left update_freq StateMap.empty
   |> StateMap.bindings
-  |> List.sort (fun (state1, _) (state2, _) ->
-      Int.compare (step Red state2) (step Red state1) )
   |> List.fold_left
        (fun (current, total) (next, count) ->
          (next, total + step current next + (6 * (count - 1))) )
