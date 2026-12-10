@@ -1,4 +1,29 @@
 (executable
+ (name gen_registry)
+ (modules gen_registry))
+
+(rule
+ (targets registry.ml)
+ (deps
+  (:codegen gen_registry.exe)
+  (source_tree ../days))
+ (action
+  (with-stdout-to
+   %{targets}
+   (run %{codegen} ../days))))
+
+(library
+ (name day)
+ (modules day)
+ (modules_without_implementation day))
+
+(library
+ (name registry)
+ (modules registry)
+ (libraries day aoc_days))
+
+(executable
  (public_name aoc-26)
  (name main)
- (libraries aoc_26))
+ (modules main)
+ (libraries unix day registry))
